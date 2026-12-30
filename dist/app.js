@@ -98,7 +98,7 @@ function solution(p){
  let note=(java?'Use inside a class with import java.util.*; ':'')+'These learning examples use simplified signatures. Match the LeetCode stub when submitting. '
  if(p.topic===3)note+='Node(value) has val and next fields.'
  if(p.topic===6)note+='Node has val, left and right fields. Examples use level order.'
- return `<h3>Walkthrough</h3><p>${p.walk}</p><div class="codeLabel"><b>${java?'Java':'Python'} solution</b><button data-act="copy">${icon('copy',16)}Copy</button></div><pre><code>${escapeHtml(p[state.lang])}</code></pre><small>${note}</small><h3>Time complexity</h3><p>${p.time}</p><h3>Space complexity</h3><p>${p.space}</p>`
+ return `<button class="secondary" data-act="demo" data-i="${selected}">Visualize solution</button><h3>Walkthrough</h3><p>${p.walk}</p><div class="codeLabel"><b>${java?'Java':'Python'} solution</b><button data-act="copy">${icon('copy',16)}Copy</button></div><pre><code>${escapeHtml(p[state.lang])}</code></pre><small>${note}</small><h3>Time complexity</h3><p>${p.time}</p><h3>Space complexity</h3><p>${p.space}</p>`
 }
 function solve(){
  let i=selected,p=problems[i],done=state.done[i]
@@ -107,6 +107,7 @@ function solve(){
  <h1>${p.name}</h1><a class="source" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener noreferrer">LeetCode #${p.id}</a><p>${p.statement}</p><div class="example"><b>Example</b><code>${escapeHtml(p.example)}</code></div>
  <details class="pattern"><summary>${icon('layers')}${p.pattern}${icon('down')}</summary><p><b>Recognize it</b> · ${concepts[p.pattern][0]}</p><p>${concepts[p.pattern][1]}</p></details>
  <details><summary>${icon('bulb')}Hint${icon('down')}</summary><p>${p.hint}</p></details>
+ <button data-act="demo" data-i="${i}" class="secondary showTrace">${icon('code')}Visualize solution</button>
  <div class="between draftHead"><h3>Your approach</h3>${languages()}</div>
  <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code or notes" placeholder="Write your code or notes here…">${escapeHtml(state.draft[i+state.lang]||'')}</textarea>
  <small>Drafts are saved in this browser. Run your code in your own IDE.</small>
@@ -138,6 +139,7 @@ document.addEventListener('click',async e=>{
  case 'learnTab':learnTab=i;render(false);break
  case 'Practice':case 'Learn':case 'Progress':case 'Topics':rotate();changePage(act);break
  case 'settings':settings();break
+ case 'demo':visualize(i);break
  case 'phase':phase=i;render(false);break
  case 'filter':filter=['all','pending','completed','bookmarks'][i];render(false);break
  case 'day':go(i);break
