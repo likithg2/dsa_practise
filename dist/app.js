@@ -63,7 +63,7 @@ const difficulty=p=>`<span class="tag level${p.level}">${['Easy','Medium','Hard'
 const bookmark=i=>`<button class="mark ${state.saved.includes(i)?'on':''}" data-act="save" data-i="${i}" aria-pressed="${state.saved.includes(i)}" aria-label="${state.saved.includes(i)?'Remove bookmark':'Bookmark'} ${problems[i].name}">${icon('bookmark',22)}</button>`
 function card(i){
  const p=problems[i],done=state.done[i],started=state.draft[i+'java']||state.draft[i+'python']
- return `<article class="card">${art(i)}<div class="cardText"><div class="row"><h3><button data-act="solve" data-i="${i}">${p.name}</button></h3>${difficulty(p)}</div><p>${p.statement}</p><span class="small">${icon('clock',16)}${p.minutes} min ${done?`<span class="complete">${icon('check',16)}Completed</span>`:started?' · In progress':''}</span></div>
+ return `<article class="card">${art(i)}<div class="cardText"><div class="row"><h3><button data-act="solve" data-i="${i}">${p.name}</button></h3>${difficulty(p)}</div><p>${p.statement}</p><span class="small">${icon('clock',16)}${p.minutes} min <span class="patternTag">· &nbsp;${p.pattern}</span> ${done?`<span class="complete">${icon('check',16)}Completed</span>`:started?' · In progress':''}</span></div>
  <div class="actions">${bookmark(i)}<button class="${done?'secondary':'primary'}" data-act="solve" data-i="${i}">${done?'Review':started?'Continue':'Start problem'}</button></div></article>`
 }
 function meter(n,total){return `<div class="meter" aria-hidden="true"><i style="width:${n/total*100}%"></i></div>`}
@@ -95,7 +95,7 @@ const daysComplete=()=>Array.from({length:30},(_,i)=>count(i)).filter(c=>c===2).
 const languages=()=>`<div class="langs">${['java','python'].map((lang,i)=>`<button data-act="language" data-i="${i}" class="${lang===state.lang?'chosen':''}">${i?'Python':'Java'}</button>`).join('')}</div>`
 function solution(p){
  let java=state.lang==='java'
- let note=java?'Use inside a class with import java.util.*; ':''
+ let note=(java?'Use inside a class with import java.util.*; ':'')+'These learning examples use simplified signatures. Match the LeetCode stub when submitting. '
  if(p.topic===3)note+='Node(value) has val and next fields.'
  if(p.topic===6)note+='Node has val, left and right fields. Examples use level order.'
  return `<h3>Walkthrough</h3><p>${p.walk}</p><div class="codeLabel"><b>${java?'Java':'Python'} solution</b><button data-act="copy">${icon('copy',16)}Copy</button></div><pre><code>${escapeHtml(p[state.lang])}</code></pre><small>${note}</small><h3>Time complexity</h3><p>${p.time}</p><h3>Space complexity</h3><p>${p.space}</p>`
@@ -104,7 +104,7 @@ function solve(){
  let i=selected,p=problems[i],done=state.done[i]
  return `<div class="between breadcrumb"><button data-act="back">${icon('close',17)}Back to ${back.toLowerCase()}</button>${bookmark(i)}</div>
  <section class="workspace"><div class="row"><small>Day ${Math.floor(i/2)+1} · ${topics[p.topic]}</small>${difficulty(p)}<span class="small">${icon('clock',16)}${p.minutes} min</span></div>
- <h1>${p.name}</h1><p>${p.statement}</p><div class="example"><b>Example</b><code>${escapeHtml(p.example)}</code></div>
+ <h1>${p.name}</h1><a class="source" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener noreferrer">LeetCode #${p.id}</a><p>${p.statement}</p><div class="example"><b>Example</b><code>${escapeHtml(p.example)}</code></div>
  <details><summary>${icon('bulb')}Hint${icon('down')}</summary><p>${p.hint}</p></details>
  <div class="between draftHead"><h3>Your approach</h3>${languages()}</div>
  <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code or notes" placeholder="Write your code or notes here…">${escapeHtml(state.draft[i+state.lang]||'')}</textarea>
