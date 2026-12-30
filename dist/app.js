@@ -110,7 +110,7 @@ function solve(){
  <button data-act="demo" data-i="${i}" class="secondary showTrace">${icon('code')}Visualize solution</button>
  <div class="between draftHead"><h3>Your approach</h3>${languages()}</div>
  <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code or notes" placeholder="Write your code or notes here…">${escapeHtml(state.draft[i+state.lang]||'')}</textarea>
- <small>Drafts are saved in this browser. Run your code in your own IDE.</small>
+ <div class="row"><button class="secondary" data-act="draft">Visualize draft</button><button data-act="help">Supported code</button></div><small>Drafts stay in this browser. Use LeetCode for full submissions.</small>
  <details class="solution"><summary>${icon('book')}Worked solution & complexity${icon('down')}</summary><div class="answer">${solution(p)}</div></details>
  <div class="between finish"><button class="${done?'secondary':'primary'}" data-act="done">${icon('check')}${done?'Mark uncompleted':'Mark complete'}</button><button data-act="other">${i%2?'First problem':'Second problem'}</button></div></section>`
 }
@@ -139,6 +139,9 @@ document.addEventListener('click',async e=>{
  case 'learnTab':learnTab=i;render(false);break
  case 'Practice':case 'Learn':case 'Progress':case 'Topics':rotate();changePage(act);break
  case 'settings':settings();break
+ case 'draft':showDraft();break
+ case 'help':openDialog('Draft visualizer',draftHelp());break
+ case 'sample':visualize(selected,state.lang,draftTrace(sampleDraft[state.lang],state.lang));break
  case 'demo':visualize(i);break
  case 'phase':phase=i;render(false);break
  case 'filter':filter=['all','pending','completed','bookmarks'][i];render(false);break
