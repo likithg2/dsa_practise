@@ -4,9 +4,9 @@ const problems=[
 {
   name: "Height Checker",
   statement: "Count how many heights are out of place compared with a sorted lineup.",
-  example: "[5, 2, 4, 1] → 3",
+  example: "[5, 2, 4, 1] → 2",
   hint: "Make a copy, sort it and compare the two arrays index by index.",
-  walk: "Insert 2 before 5, then slide 4 between them. Insert 1 at the front. Compare [1, 2, 4, 5] with [5, 2, 4, 1]. Only index 1 matches, so three students are out of place.",
+  walk: "Insert 2 before 5, then slide 4 between them. Insert 1 at the front. Compare [1, 2, 4, 5] with [5, 2, 4, 1]. Indices 1 and 2 match. Only the first and last heights are out of place.",
   time: "O(n²) worst case, O(n) if sorted — each insertion can shift the entire prefix.",
   space: "O(n) — sort a copy to preserve the original.",
   python: `def height_checker(heights):
