@@ -37,7 +37,7 @@ const icon=(k,n=19)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox
 const fire='<svg width="21" height="24" viewBox="0 0 24 26" fill="none" aria-hidden="true"><path d="M13 1c2 6-3 8 1 11 2-1 3-4 3-6 10 11 3 19-5 19C3 25-1 16 5 9c0 3 1 4 2 4 0-6 6-7 6-12" fill="#ff8437"/><path d="M12 13c0 4-4 4-4 8 1 5 8 4 8-1 0-3-3-4-4-7" fill="#ffd675"/></svg>'
 function header(){
  $('header').innerHTML=`<div class="top wrap"><button class="brand" data-act="Practice"><img src="logo.svg" alt="">AlgoTrail</button>
- <nav>${['Practice','Topics','Progress'].map(v=>`<button data-act="${v}" class="${(selected>=0?'Practice':page)===v?'active':''}">${icon(v)}${v}</button>`).join('')}</nav>
+ <nav>${['Practice','Topics','Learn','Progress'].map(v=>`<button data-act="${v}" class="${(selected>=0?'Practice':page)===v?'active':''}">${icon(v==='Learn'?'book':v)}${v}</button>`).join('')}</nav>
  <div class="tools"><span class="streak" title="Consecutive days with at least one solved problem">${fire}${streak()} day streak</span><button data-act="settings" aria-label="Settings" class="gear">${icon('settings',22)}</button></div></div>`
 }
 const escapeHtml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -105,6 +105,7 @@ function solve(){
  return `<div class="between breadcrumb"><button data-act="back">${icon('close',17)}Back to ${back.toLowerCase()}</button>${bookmark(i)}</div>
  <section class="workspace"><div class="row"><small>Day ${Math.floor(i/2)+1} · ${topics[p.topic]}</small>${difficulty(p)}<span class="small">${icon('clock',16)}${p.minutes} min</span></div>
  <h1>${p.name}</h1><a class="source" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener noreferrer">LeetCode #${p.id}</a><p>${p.statement}</p><div class="example"><b>Example</b><code>${escapeHtml(p.example)}</code></div>
+ <details class="pattern"><summary>${icon('layers')}${p.pattern}${icon('down')}</summary><p><b>Recognize it</b> · ${concepts[p.pattern][0]}</p><p>${concepts[p.pattern][1]}</p></details>
  <details><summary>${icon('bulb')}Hint${icon('down')}</summary><p>${p.hint}</p></details>
  <div class="between draftHead"><h3>Your approach</h3>${languages()}</div>
  <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code or notes" placeholder="Write your code or notes here…">${escapeHtml(state.draft[i+state.lang]||'')}</textarea>
@@ -115,7 +116,7 @@ function solve(){
 function render(scroll=true){
  header()
  main.className=selected>=0?'narrow wrap':'wrap'
- main.innerHTML=(failed?'<p class="warning">Storage unavailable. Export your progress before closing.</p>':'')+(selected>=0?solve():page==='Practice'?practice():page==='Topics'?plan():progress())
+ main.innerHTML=(failed?'<p class="warning">Storage unavailable. Export your progress before closing.</p>':'')+(selected>=0?solve():page==='Practice'?practice():page==='Topics'?plan():page==='Learn'?learn():progress())
  if(scroll)window.scrollTo(0,0)
 }
 function openDialog(title,html){
@@ -134,7 +135,8 @@ document.addEventListener('click',async e=>{
  const act=btn.dataset.act,i=Number(btn.dataset.i)
  if(modal.open&&!['language','auto','import','export'].includes(act))modal.close()
  switch(act){
- case 'Practice':case 'Progress':case 'Topics':rotate();changePage(act);break
+ case 'learnTab':learnTab=i;render(false);break
+ case 'Practice':case 'Learn':case 'Progress':case 'Topics':rotate();changePage(act);break
  case 'settings':settings();break
  case 'phase':phase=i;render(false);break
  case 'filter':filter=['all','pending','completed','bookmarks'][i];render(false);break
